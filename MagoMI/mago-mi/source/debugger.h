@@ -64,6 +64,7 @@ public:
 	void handleDataDisassembleCommand(MICommand & cmd);
 	void handleDataReadMemoryBytesCommand(MICommand & cmd);
 	void handleDataWriteMemoryBytesCommand(MICommand & cmd);
+	void handleDataListRegistersCommand(MICommand & cmd, bool values);
 	// the stack frame of a -data command, or NULL after an error answer (the caller releases the frame)
 	IDebugStackFrame2 * getDataCommandFrame(MICommand & cmd);
 	// called to handle -var-list-children command
@@ -88,6 +89,8 @@ public:
 	virtual void handleBreakpointDeleteCommand(MICommand & cmd);
 	// called to handle breakpoint insert command
 	virtual void handleBreakpointInsertCommand(MICommand & cmd);
+	/// creates and binds the engine breakpoints of -f breakpoints inserted before the launch
+	void createDeferredBreakpoints();
 	// called to handle breakpoint enable/disable commands
 	virtual void handleBreakpointEnableCommand(MICommand & cmd, bool enable);
 	// called to handle variable commands
